@@ -1,0 +1,9 @@
+scenario,model,mean_goal_progress,near_contacts,heading_flip_rate,plot,video
+open_space,isotropic,9.6683,15,0.0,outputs/plots/open_space_isotropic.png,outputs/videos/open_space_isotropic.mp4
+open_space,anisotropic,9.5524,15,0.5932,outputs/plots/open_space_anisotropic.png,outputs/videos/open_space_anisotropic.mp4
+corridor_bidirectional,isotropic,11.2409,325,0.2058,outputs/plots/corridor_bidirectional_isotropic.png,outputs/videos/corridor_bidirectional_isotropic.mp4
+corridor_bidirectional,anisotropic,10.9057,70,0.7303,outputs/plots/corridor_bidirectional_anisotropic.png,outputs/videos/corridor_bidirectional_anisotropic.mp4
+bottleneck,isotropic,10.9459,506,0.194,outputs/plots/bottleneck_isotropic.png,outputs/videos/bottleneck_isotropic.mp4
+bottleneck,anisotropic,10.7891,81,0.7571,outputs/plots/bottleneck_anisotropic.png,outputs/videos/bottleneck_anisotropic.mp4
+dense_bidirectional,isotropic,10.9385,1087,0.2001,outputs/plots/dense_bidirectional_isotropic.png,outputs/videos/dense_bidirectional_isotropic.mp4
+dense_bidirectional,anisotropic,10.4129,221,0.8361,outputs/plots/dense_bidirectional_anisotropic.png,outputs/videos/dense_bidirectional_anisotropic.mp4

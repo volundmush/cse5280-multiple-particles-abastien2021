@@ -320,6 +320,109 @@ def single_obstacle_scenario(
     )
 
 
+def make_open_space_scenario(
+    *,
+    n_particles: int = 24,
+    bounds: Tuple[float, float, float, float] = (-4.0, 4.0, -4.0, 4.0),
+    dt: float = 0.05,
+    steps: int = 400,
+    seed: Optional[int] = 7,
+) -> Scenario:
+    """Create an open-space scenario with opposing goals across the full bounds."""
+    xmin, xmax, ymin, ymax = bounds
+    if xmin >= xmax or ymin >= ymax:
+        raise ValueError("bounds must satisfy xmin < xmax and ymin < ymax")
+
+    rg = _rng(seed)
+    n_left = n_particles // 2
+    n_right = n_particles - n_left
+
+    x_left = rg.uniform(xmin + 0.4, xmin + (xmax - xmin) * 0.35, size=n_left)
+    x_right = rg.uniform(xmax - (xmax - xmin) * 0.35, xmax - 0.4, size=n_right)
+    y_left = rg.uniform(ymin + 0.4, ymax - 0.4, size=n_left)
+    y_right = rg.uniform(ymin + 0.4, ymax - 0.4, size=n_right)
+
+    x0 = np.vstack(
+        [
+            np.column_stack([x_left, y_left]),
+            np.column_stack([x_right, y_right]),
+        ]
+    )
+
+    goals_left = np.column_stack(
+        [
+            np.full(n_left, xmax - 0.6),
+            rg.uniform(ymin + 0.3, ymax - 0.3, size=n_left),
+        ]
+    )
+    goals_right = np.column_stack(
+        [
+            np.full(n_right, xmin + 0.6),
+            rg.uniform(ymin + 0.3, ymax - 0.3, size=n_right),
+        ]
+    )
+    goals = np.vstack([goals_left, goals_right])
+
+    return Scenario(
+        name="open_space",
+        bounds=bounds,
+        walls=[],
+        x0=x0.astype(float),
+        goals=goals.astype(float),
+        dt=dt,
+        steps=steps,
+        metadata={"type": "open_space", "mode": "bi_directional"},
+    )
+
+
+def make_corridor_scenario(
+    *,
+    n_particles: int = 28,
+    length: float = 14.0,
+    corridor_half_height: float = 1.2,
+    outside_margin_y: float = 2.0,
+    mode: str = "bi_directional",
+    dt: float = 0.05,
+    steps: int = 500,
+    seed: Optional[int] = 7,
+) -> Scenario:
+    """Create a corridor scenario (wrapper around default_corridor_scenario)."""
+    return default_corridor_scenario(
+        n_particles=n_particles,
+        length=length,
+        corridor_half_height=corridor_half_height,
+        outside_margin_y=outside_margin_y,
+        mode=mode,
+        dt=dt,
+        steps=steps,
+        seed=seed,
+    )
+
+
+def make_bottleneck_scenario(
+    *,
+    n_particles: int = 22,
+    length: float = 14.0,
+    corridor_half_height: float = 1.4,
+    obstacle_x: float = 0.0,
+    obstacle_half_height: float = 0.45,
+    dt: float = 0.05,
+    steps: int = 550,
+    seed: Optional[int] = 21,
+) -> Scenario:
+    """Create a bottleneck scenario with a central obstacle."""
+    return single_obstacle_scenario(
+        n_particles=n_particles,
+        length=length,
+        corridor_half_height=corridor_half_height,
+        obstacle_x=obstacle_x,
+        obstacle_half_height=obstacle_half_height,
+        dt=dt,
+        steps=steps,
+        seed=seed,
+    )
+
+
 __all__ = [
     "Scenario",
     "Wall",
@@ -328,4 +431,7 @@ __all__ = [
     "initialize_same_direction_stream",
     "default_corridor_scenario",
     "single_obstacle_scenario",
+    "make_open_space_scenario",
+    "make_corridor_scenario",
+    "make_bottleneck_scenario",
 ]

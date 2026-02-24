@@ -330,6 +330,7 @@ def render_and_export(
     gif_path: Optional[str | Path] = None,
     file_prefix: str = "frame",
     cfg: Optional[RenderConfig] = None,
+    camera: Optional[dict] = None,
     ffmpeg_crf: int = 18,
     ffmpeg_preset: str = "medium",
 ) -> dict:
@@ -349,6 +350,7 @@ def render_and_export(
         out_dir=frames_dir,
         file_prefix=file_prefix,
         cfg=cfg,
+        camera=camera,
     )
 
     mp4 = ffmpeg_encode_mp4(
