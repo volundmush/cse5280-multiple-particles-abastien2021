@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "multiple-particles"
+version = "0.1.0"
+description = "CSE5280 multi-particle animation with social forces (Jupyter + vedo)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "UNLICENSED" }
+authors = [
+  { name = "CSE5280 Student" }
+]
+dependencies = [
+  "numpy>=1.24",
+  "scipy>=1.10",
+  "matplotlib>=3.7",
+  "pillow>=10.0",
+  "vedo>=2024.5.2",
+  "jupyterlab>=4.0",
+  "ipykernel>=6.29",
+  "imageio>=2.34",
+  "imageio-ffmpeg>=0.5.1",
+  "tqdm>=4.66"
+]
+
+[project.optional-dependencies]
+dev = [
+  "black>=24.0",
+  "ruff>=0.5.0",
+  "pytest>=8.0"
+]
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = []
